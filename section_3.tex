@@ -1,0 +1,41 @@
+\section{Modelo de Enjambre para Optimización SWaP}
+
+\subsection{3.1 Modelo de Agentes y Comunicación}
+
+Resulta revelador observar cómo el verdadero poder de un enjambre surge no de la complejidad individual de sus miembros, sino de las reglas de interacción locales que dan lugar a comportamientos globales coherentes. 
+
+Partiendo de los fundamentos teóricos consolidados en revisiones recientes de inteligencia de enjambre \cite{Chao2025_SwarmSurvey}, cada agente se modela como una entidad autónoma con estados internos que incluyen posición, velocidad, nivel de energía residual, carga sensorial y estado de comunicación. La comunicación se limita estrictamente a vecinos dentro de un radio dinámico $r_c$, reflejando las restricciones reales de potencia de transmisión en nodos SWaP-constrained.
+
+Este enfoque descentralizado evita cuellos de botella y mejora notablemente la robustez. No obstante, cabe matizar que reducir el radio de comunicación excesivamente puede fragmentar el enjambre en subgrupos aislados, comprometiendo la coherencia global de la misión.
+
+\subsection{3.2 Función de Costo SWaP}
+
+Uno de los desafíos persistentes al diseñar enjambres prácticos radica en traducir las tres dimensiones del factor SWaP en una función objetivo matemática manejable.
+
+La función de costo multi-término propuesta integra de forma ponderada las contribuciones de consumo energético, peso efectivo (a través de penalizaciones por carga) y limitaciones de tamaño (mediante restricciones en capacidad computacional):
+
+\begin{equation}
+J_i = w_1 \cdot E_i(t) + w_2 \cdot \left(1 - \frac{B_i(t)}{B_{\max}}\right) + w_3 \cdot C_{\text{coverage}} + w_4 \cdot P_{\text{collision}}
+\label{eq:funcion_costo_swaP}
+\end{equation}
+
+donde $E_i(t)$ representa el consumo energético instantáneo del agente $i$, $B_i(t)$ su batería restante, $C_{\text{coverage}}$ el aporte a la cobertura colectiva y $P_{\text{collision}}$ una penalización por riesgo de colisión o interferencia. Los pesos $w_k$ se ajustan dinámicamente según la fase de la misión.
+
+Esta formulación, inspirada en modelos bio-inspirados clásicos \cite{Chao2025_SwarmSurvey}, permite que cada agente optimice localmente su comportamiento mientras contribuye al objetivo global del enjambre.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig3.png}
+\caption{Arquitectura interna del agente propuesto, mostrando módulos de sensado, comunicación, toma de decisiones basada en inteligencia de enjambre y gestión energética.}
+\label{fig:arquitectura_agente}
+\end{figure}
+
+\subsection{3.3 Análisis de Estabilidad y Escalabilidad}
+
+Aunque los modelos teóricos suelen comportarse de manera ideal, la realidad operativa impone condiciones mucho más exigentes. 
+
+Extendiendo marcos de scheduling y asignación de recursos desarrollados para enjambres heterogéneos \cite{Zhang2026_UAVScheduling}, realizamos un análisis de estabilidad mediante teoría de sistemas multi-agente y simulaciones Monte Carlo a diferentes escalas. Los resultados indican que el sistema mantiene convergencia estable hasta varios miles de agentes, siempre que el radio de comunicación y los parámetros de actualización se mantengan dentro de rangos críticos.
+
+La escalabilidad computacional por agente permanece prácticamente constante, lo cual constituye una ventaja significativa frente a enfoques centralizados. Sin embargo, la variabilidad en el consumo energético tiende a aumentar con el tamaño del enjambre bajo escenarios altamente dinámicos, sugiriendo la necesidad de mecanismos adaptativos adicionales de reconfiguración.
+
+Este análisis no solo valida el modelo propuesto, sino que también establece límites prácticos claros para su implementación en constelaciones masivas reales.

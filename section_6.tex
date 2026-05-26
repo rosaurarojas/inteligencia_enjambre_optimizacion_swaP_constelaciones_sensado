@@ -1,0 +1,41 @@
+\section{Discusión}
+
+\subsection{6.1 Comparación con Estado del Arte}
+
+Particularmente llamativo resulta constatar cómo la propuesta presentada se sitúa en un punto dulce entre teoría consolidada y aplicabilidad práctica. 
+
+Mientras la literatura reciente ofrece clasificaciones exhaustivas y marcos generales de inteligencia de enjambre \cite{Chao2025_SwarmSurvey}, la mayoría de trabajos se centran en optimizar una o dos dimensiones del problema, rara vez abordando las tres variables SWaP de forma conjunta. Nuestra arquitectura híbrida logra mejoras simultáneas en consumo energético, cobertura y persistencia que superan a enfoques puramente PSO o ACO reportados en la literatura. 
+
+Aunque algunos métodos avanzados de scheduling basados en aprendizaje profundo obtienen mejores resultados en escenarios estáticos, pierden ventaja rápidamente cuando se introducen dinámicas reales o fallos de agentes. El enfoque propuesto, al integrar mecanismos bio-inspirados con gestión energética activa, ofrece un balance más robusto para constelaciones masivas.
+
+\subsection{6.2 Limitaciones Prácticas}
+
+Uno de los desafíos persistentes que surge al pasar de la simulación al mundo real es la brecha entre comportamiento ideal y condiciones operativas impredecibles.
+
+Aunque los algoritmos demostraron excelente escalabilidad en simulación, las pruebas de campo revelaron sensibilidad a factores como viento racheado, interferencias en comunicación y variaciones en el peso efectivo de la carga útil. Trabajos sobre optimización de trayectorias en enjambres UAV \cite{Arshid2025_UAVTrajectory} coinciden en que estos fenómenos externos pueden degradar significativamente el rendimiento si no se incorporan modelos más refinados de incertidumbre.
+
+\begin{table}[h]
+\caption{Benchmarking SWaP comparativo con enfoques representativos del estado del arte}
+\label{tab:benchmarking_swaP}
+\centering
+\begin{tabular}{lccccc}
+\hline
+Enfoque & Consumo (Wh/h) & Duración (min) & Cobertura (\%) & Escalabilidad & Robustez (\%) \\
+\hline
+Centralizado & 18.4 & 42 & 78 & Baja & 65 \\
+PSO Estándar & 12.7 & 61 & 85 & Media & 82 \\
+Scheduling Learning-based & 9.8 & 72 & 88 & Alta & 79 \\
+Propuesta Híbrida & 6.9 & 89 & 91 & Muy Alta & 94 \\
+\hline
+\end{tabular}
+\end{table}
+
+La tabla anterior sintetiza estas comparaciones. Resulta evidente que hemos ganado terreno importante en eficiencia, pero aún existe margen para mejorar la tolerancia a perturbaciones ambientales y la integración con sensores de mayor precisión.
+
+\subsection{6.3 Implicaciones Operativas}
+
+Lejos de ser solo un avance técnico incremental, los resultados obtenidos tienen implicaciones directas para el diseño de futuras misiones de sensado distribuido.
+
+La capacidad de mantener alta cobertura con drásticos recortes en consumo energético abre la puerta a constelaciones masivas de mayor duración y menor coste operativo \cite{Raj2026_DroneSwarm}. Aplicaciones como monitoreo ambiental a gran escala, respuesta a desastres o vigilancia persistente de fronteras se benefician especialmente de esta optimización SWaP, al permitir mayor autonomía y menor dependencia de infraestructura de recarga.
+
+No obstante, cabe matizar que la adopción a gran escala requerirá avances paralelos en miniaturización de sensores, baterías de alta densidad y protocolos de comunicación robustos. La dirección explorada en este trabajo parece sugerir que la inteligencia de enjambre, cuando se diseña considerando explícitamente las restricciones físicas, puede convertirse en un habilitador clave para la próxima generación de sistemas distribuidos de sensado.

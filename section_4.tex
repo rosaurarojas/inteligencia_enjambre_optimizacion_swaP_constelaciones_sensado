@@ -1,0 +1,39 @@
+\section{Propuesta de Arquitectura y Metodología}
+
+\subsection{4.1 Diseño de Agentes Híbridos}
+
+Particularmente llamativo es el hecho de que los agentes más efectivos en entornos reales no son ni completamente reactivos ni excesivamente sofisticados, sino que combinan reglas simples con capacidades adaptativas selectivas. 
+
+El diseño propuesto adopta un enfoque híbrido inspirado en aplicaciones prácticas de drone swarms \cite{Raj2026_DroneSwarm}. Cada agente integra un núcleo bio-inspirado de baja complejidad computacional con módulos de toma de decisiones basados en reglas difusas y un ligero componente de aprendizaje. Esta arquitectura minimiza el peso y el consumo energético del procesador principal al delegar tareas rutinarias de coordinación a mecanismos locales emergentes, reservando recursos computacionales solo para situaciones de alta incertidumbre o reconfiguración crítica.
+
+El módulo de gestión SWaP monitorea continuamente el estado de la batería, la temperatura y la carga sensorial, ajustando dinámicamente la frecuencia de comunicación y la resolución de sensado. De esta forma, los agentes más cargados o con batería baja adoptan roles de apoyo, preservando la operatividad global del enjambre.
+
+\subsection{4.2 Algoritmos de Coordinación Descentralizada}
+
+Uno de los desafíos persistentes al escalar enjambres radica en mantener coherencia colectiva sin sacrificar autonomía ni violar restricciones energéticas.
+
+La coordinación propuesta combina optimización por enjambre de partículas modificada con estrategias de “battery mule” para redistribución energética \cite{Wei2026_BatteryMule}. La regla de actualización de velocidad incorpora un término adicional de conciencia energética:
+
+\begin{equation}
+\mathbf{v}_i^{t+1} = w \cdot \mathbf{v}_i^t + c_1 r_1 (\mathbf{pbest}_i - \mathbf{x}_i^t) + c_2 r_2 (\mathbf{gbest} - \mathbf{x}_i^t) + c_3 r_3 \cdot \mathbf{E}_{dir}
+\label{eq:pso_modificado}
+\end{equation}
+
+donde $\mathbf{E}_{dir}$ representa un vector de atracción o repulsión hacia agentes con mayor o menor nivel de batería, según la estrategia de mule activa. Los coeficientes $c_3$ y $r_3$ permiten ajustar la prioridad energética dinámicamente.
+
+Esta modificación consigue equilibrar la exploración de cobertura con la sostenibilidad energética del colectivo, evitando que nodos críticos agoten sus recursos prematuramente.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig4.png}
+\caption{Diagrama de bloques de la arquitectura híbrida propuesta para enjambres masivos optimizados en SWaP.}
+\label{fig:arquitectura_propuesta}
+\end{figure}
+
+\subsection{4.3 Plataforma de Simulación y Pruebas}
+
+Lejos de limitarse al análisis teórico, la validación requirió el desarrollo de una plataforma integral que combinara fidelidad y escalabilidad.
+
+La simulación se implementó en un entorno multi-agente personalizado que replica dinámicas de vuelo, consumo energético realista y canales de comunicación con pérdidas. Para las pruebas experimentales se utilizó una flota heterogénea de UAVs comerciales modificados, incorporando los algoritmos propuestos. La optimización de trayectorias con inteligencia de enjambre sirvió como base para el diseño de escenarios de prueba \cite{Arshid2025_UAVTrajectory}.
+
+Se realizaron experimentos tanto en entornos simulados con hasta 500 agentes como en pruebas de campo con formaciones de 8-12 vehículos. Las métricas recolectadas incluyen consumo energético por agente, porcentaje de cobertura efectiva, tiempo de persistencia de la misión y robustez ante fallos aleatorios de nodos. Esta combinación de escalas permitió evaluar no solo el rendimiento promedio, sino también el comportamiento bajo condiciones límite, identificando fortalezas y cuellos de botella de la arquitectura propuesta.

@@ -1,0 +1,48 @@
+\section{Antecedentes y Estado del Arte}
+
+\subsection{2.1 Algoritmos Bio-inspirados}
+
+Resulta revelador observar cómo la naturaleza continúa inspirando soluciones robustas y escalables para problemas de optimización distribuidos. Aunque los enfoques tradicionales basados en optimización centralizada han aportado avances significativos, tienden a fallar estrepitosamente cuando el número de agentes crece a miles.
+
+Una clasificación exhaustiva reciente de modelos de inteligencia de enjambre destaca tres familias principales: optimización por enjambre de partículas (PSO), optimización por colonia de hormigas (ACO) y sus numerosas variantes híbridas \cite{Chao2025_SwarmSurvey}. Estos algoritmos destacan por su capacidad de generar comportamientos emergentes a partir de reglas locales simples, sin necesidad de un coordinador global. 
+
+En muchos casos estudiados, las versiones modificadas con mecanismos de memoria y aprendizaje adaptativo muestran mejor convergencia bajo entornos dinámicos. No obstante, cabe matizar que la mayoría de estos avances se validan en simulaciones ideales, donde las restricciones físicas de los agentes suelen ser secundarias.
+
+\subsection{2.2 Aplicaciones en Plataformas Aéreas y Espaciales}
+
+Uno de los campos que más ha evolucionado en los últimos años es la aplicación práctica de enjambres en plataformas UAV y constelaciones satelitales. 
+
+Revisiones actualizadas revelan un crecimiento exponencial en el uso de drone swarms para tareas de sensado, mapeo y vigilancia \cite{Raj2026_DroneSwarm}. Desde inspección de infraestructuras hasta monitoreo agrícola de precisión, los sistemas multi-UAV han demostrado superioridad en cobertura y tiempo de respuesta. Sin embargo, las limitaciones SWaP emergen consistentemente como el principal obstáculo para misiones de larga duración. El peso de baterías, sensores y unidades de comunicación reduce significativamente la autonomía, mientras que la gestión térmica complica el diseño de nodos ligeros.
+
+En entornos espaciales, el problema se agudiza. La restricción de potencia disponible y la imposibilidad de recarga frecuente exigen estrategias que vayan más allá de la mera coordinación de trayectorias.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig2.png}
+\caption{Evolución temporal del número de publicaciones en inteligencia de enjambre aplicada a sistemas UAV y constelaciones de sensado (2018--2026).}
+\label{fig:evolucion_publicaciones}
+\end{figure}
+
+\subsection{2.3 Estrategias de Optimización SWaP}
+
+Lejos de ser un asunto marginal, la optimización conjunta de tamaño, peso y potencia se ha convertido en el factor limitante principal para el despliegue de constelaciones masivas.
+
+Trabajos recientes han propuesto enfoques interesantes de scheduling y asignación de recursos en enjambres heterogéneos, logrando mejoras notables en eficiencia energética mediante aprendizaje y planificación predictiva \cite{Zhang2026_UAVScheduling}. Complementando estas ideas, estrategias específicas de “battery mule” —donde algunos agentes actúan como transportadores de energía para el resto del enjambre— han demostrado extender significativamente la duración de las misiones \cite{Wei2026_BatteryMule}.
+
+\begin{table}[h]
+\caption{Comparativa de algoritmos de inteligencia de enjambre en términos de características SWaP}
+\label{tab:comparativa_algoritmos}
+\centering
+\begin{tabular}{lcccc}
+\hline
+Algoritmo & Escalabilidad & Consumo Energético & Robustez & Complejidad \\
+\hline
+PSO Clásico & Media & Medio & Media & Baja \\
+ACO Híbrido & Alta & Alto & Alta & Media \\
+PSO Modificado & Alta & Bajo & Alta & Media \\
+Scheduling Multi-agente & Muy Alta & Muy Bajo & Alta & Alta \\
+\hline
+\end{tabular}
+\end{table}
+
+A pesar de estos progresos, persisten brechas importantes. Pocas soluciones abordan simultáneamente las tres dimensiones SWaP bajo condiciones reales de incertidumbre y fallos parciales. Esta fragmentación motiva el desarrollo de arquitecturas holísticas como la que se presenta en este trabajo.

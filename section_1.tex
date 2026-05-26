@@ -1,0 +1,47 @@
+\section{Introducción}
+
+\subsection{1.1 Motivación y Relevancia}
+
+Particularmente llamativo resulta observar cómo la explosión de aplicaciones que requieren sensado distribuido a gran escala está empujando los límites de las arquitecturas centralizadas tradicionales. Desde monitoreo ambiental en tiempo real hasta vigilancia de infraestructuras críticas o exploración en entornos inaccesibles, las constelaciones masivas de sensores ofrecen capacidades que sistemas individuales simplemente no pueden igualar.
+
+En este contexto, los enfoques descentralizados cobran especial relevancia. Aunque las tecnologías de comunicación distribuida han avanzado notablemente, su integración con restricciones estrictas de Size, Weight and Power (SWaP) sigue representando un desafío abierto. Revisiones recientes sobre sistemas de alta capacidad destacan las ventajas de arquitecturas sin punto único de fallo, especialmente en términos de escalabilidad y robustez operativa en escenarios remotos \cite{Alimi2024_FSO_Survey}.
+
+La optimización SWaP no es un detalle de ingeniería menor. En plataformas UAV y nanosatélites, cada gramo y cada miliwatt determinan la viabilidad misma de la misión. La inteligencia de enjambre, con su capacidad de coordinación emergente, representa una de las vías más prometedoras para conciliar cobertura extensa, persistencia operativa y consumo energético reducido.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig1.png}
+\caption{Diagrama esquemático de una constelación masiva de sensores en enjambre, mostrando agentes heterogéneos, comunicación local y cobertura distribuida.}
+\label{fig:diagrama_enjambre}
+\end{figure}
+
+\subsection{1.2 Desafíos en Enjambres Masivos}
+
+Uno de los desafíos persistentes que surge al analizar despliegues reales de enjambres a gran escala es el delicado equilibrio entre coordinación efectiva y limitaciones físicas de los nodos individuales. 
+
+Surveys actualizados sobre drone swarms revelan que, si bien la escalabilidad numérica ha mejorado, el consumo energético, el peso de la carga útil y la gestión térmica siguen constituyendo cuellos de botella críticos que limitan la duración y efectividad de las misiones \cite{Raj2026_DroneSwarm}. En muchos casos estudiados, los enfoques centralizados tienden a fallar estrepitosamente ante fallos de comunicación o pérdida de agentes, mientras que las soluciones puramente reactivas generan comportamientos subóptimos en cobertura y eficiencia.
+
+\begin{table}[h]
+\caption{Comparación entre enfoques centralizado y descentralizado en constelaciones de sensado}
+\label{tab:centralizado_vs_descentralizado}
+\centering
+\begin{tabular}{lcc}
+\hline
+Característica & Centralizado & Descentralizado (Enjambre) \\
+\hline
+Escalabilidad & Baja & Alta \\
+Robustez ante fallos & Baja & Alta \\
+Consumo de comunicación & Alto & Bajo \\
+Complejidad computacional & Alta en centro & Distribuida \\
+Adaptabilidad dinámica & Media & Alta \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{1.3 Contribuciones del Trabajo}
+
+Lejos de ser un asunto resuelto, la literatura reciente sugiere que aún existen brechas importantes en la aplicación práctica de inteligencia de enjambre para optimización conjunta de SWaP en constelaciones masivas \cite{Chao2025_SwarmSurvey}.
+
+Este trabajo contribuye en tres direcciones principales. Primero, proponemos un modelo multi-agente que integra explícitamente restricciones SWaP en la función de costo y en las reglas de interacción. Segundo, desarrollamos un framework híbrido de coordinación que combina algoritmos bio-inspirados con mecanismos adaptativos de gestión energética. Tercero, presentamos una evaluación exhaustiva que combina simulación a gran escala con pruebas en prototipos heterogéneos, demostrando mejoras cuantificables en cobertura, persistencia y eficiencia energética.
+
+El resto del artículo se organiza como sigue: la Sección 2 revisa antecedentes y estado del arte, la Sección 3 detalla el modelo propuesto, la Sección 4 describe la arquitectura y metodología, mientras que las Secciones 5 y 6 presentan resultados y discusión. Finalmente, la Sección 7 sintetiza conclusiones y líneas de investigación futura.
